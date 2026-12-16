@@ -1,6 +1,13 @@
 Changelog
 =========
 
+0.27.3 (2026-12-16)
+-------------------
+- Upgrade: tree-sitter v0.27.2 -> v0.27.3
+- Added support for Python 3.16
+- Switched to ABI3-compatible wheel builds by using the stable CPython ABI.
+- Setup updates, fixes and improvements.
+
 0.27.2 (2026-11-20)
 -------------------
 - Upgrade: tree-sitter v0.27.0 -> v0.27.2

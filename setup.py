@@ -40,6 +40,15 @@ class BuildExt(build_ext):
 ext_modules = [
     Extension(
         name="libtreesitter._platform.tree_sitter",
+        language="c",
+        define_macros=[
+            ("_POSIX_C_SOURCE", "200112L"),
+            ("_DEFAULT_SOURCE", None),
+            ("PY_SSIZE_T_CLEAN", None),
+            ("TREE_SITTER_HIDE_SYMBOLS", None),
+            ("Py_LIMITED_API", "0x030B0000"),
+        ],
+        py_limited_api=True,
         sources=[
             "src/tree-sitter.c/lib/src/lib.c",
             "src/libtreesitter/tree_sitter_py.c",
@@ -52,16 +61,9 @@ ext_modules = [
             "src/tree-sitter.c/lib/include",
             "src/tree-sitter.c/lib/src",
         ],
-        define_macros=[
-            ("_POSIX_C_SOURCE", "200112L"),
-            ("_DEFAULT_SOURCE", None),
-            ("PY_SSIZE_T_CLEAN", None),
-            ("TREE_SITTER_HIDE_SYMBOLS", None),
-        ],
     ),
 ]
 
-setup(
-    ext_modules = ext_modules,
-    cmdclass = dict(build_ext=BuildExt),
-)
+setup(ext_modules=ext_modules,
+      cmdclass=dict(build_ext=BuildExt),
+      options={"bdist_wheel": {"py_limited_api": "cp311"}})

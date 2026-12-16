@@ -5,6 +5,8 @@
 
 """Python API of tree-sitter C library."""
 
+from __future__ import annotations
+
 from .__about__ import * ; del __about__  # type: ignore[name-defined]
 
 from ._api import * ; del _api  # type: ignore[name-defined]

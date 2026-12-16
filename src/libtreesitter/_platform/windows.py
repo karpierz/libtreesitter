@@ -3,17 +3,16 @@
 # Copyright (c) 2026 Adam Karpierz
 # SPDX-License-Identifier: MIT
 
+from __future__ import annotations
+
 from typing import Any
 import ctypes
-import sysconfig
 from pathlib import Path
 
-__all__ = ('DLL_PATH', 'DLL', 'dlclose', 'CFUNC')
+__all__ = ("DLL_PATH", "DLL", "dlclose", "CFUNC")
 
 here = Path(__file__).resolve().parent
-dll_suff = sysconfig.get_config_var("EXT_SUFFIX") or ".pyd"
-
-DLL_PATH = here/("tree_sitter" + dll_suff)
+DLL_PATH = here/"tree_sitter.pyd"
 
 from ctypes import WinDLL as _DLL
 try:
